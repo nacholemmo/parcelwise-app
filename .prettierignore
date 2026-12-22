@@ -2,3 +2,4 @@
 /.angular
 /coverage
 pnpm-lock.yaml
+/public/data
