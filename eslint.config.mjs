@@ -30,8 +30,39 @@ export default defineConfig(
         'error',
         { type: 'attribute', prefix: 'app', style: 'camelCase' },
       ],
+      // Allows `const { documents, ...order } = value` to leave a property out.
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
       // Angular components without class members are legitimate: the decorator carries the behaviour.
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
+    },
+  },
+  {
+    // Components read stores. Only stores use the API services, and only those services use HTTP.
+    files: ['src/app/**/*.ts'],
+    ignores: ['**/*.spec.ts', '**/*-api.ts', 'src/app/mock-api/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@angular/common/http',
+              importNames: ['HttpClient', 'httpResource'],
+              message: 'Use a store. HTTP calls belong in an *-api.ts service.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/app/**/*.ts'],
+    ignores: ['**/*.spec.ts', '**/*.store.ts', 'src/app/mock-api/**'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        { patterns: [{ regex: '-api$', message: 'Only stores can use an API service.' }] },
+      ],
     },
   },
   {

@@ -59,6 +59,9 @@ export interface OrderWithDocuments extends Order {
   documents: OrderDocument[];
 }
 
+/** What a user can change. The order number and the creation date never change. */
+export type OrderChanges = Partial<Omit<OrderWithDocuments, 'id' | 'createdDate'>>;
+
 /** Shape of public/data/orders.json. */
 export interface OrdersDataset {
   /** The day the data was written for. The simulated API shifts order dates from here to today. */
