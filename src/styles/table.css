@@ -1,0 +1,33 @@
+/* Global because rows and cells are declared by each feature, not by a shared component. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font: var(--text-body-sm);
+}
+
+.data-table :is(th, td) {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border-width) solid var(--color-outline-variant);
+  text-align: left;
+}
+
+.data-table thead th {
+  background: var(--color-surface-low);
+  color: var(--color-on-surface-variant);
+  font: var(--text-label-md);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.data-table .is-numeric {
+  text-align: right;
+}
+
+.data-table .is-warning {
+  background: var(--color-warning-subtle);
+  box-shadow: inset 2px 0 0 var(--color-warning-border);
+}

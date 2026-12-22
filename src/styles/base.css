@@ -1,0 +1,62 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Tells the browser how to paint native selects, date pickers and scrollbars. */
+  color-scheme: var(--theme-color-scheme);
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-on-surface);
+  font: var(--text-body-md);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font: var(--text-headline-lg);
+  letter-spacing: -0.25px;
+}
+
+h2 {
+  font: var(--text-headline-md);
+  letter-spacing: -0.15px;
+}
+
+h3 {
+  font: var(--text-headline-sm);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.mono {
+  font: var(--text-mono-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

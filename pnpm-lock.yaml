@@ -26,6 +26,15 @@ importers:
       '@angular/router':
         specifier: ^22.3.0
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@fontsource/archivo':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/pt-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/spline-sans-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@ngrx/signals':
         specifier: ^22.0.1
         version: 22.0.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2)
@@ -546,6 +555,15 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/archivo@5.3.1':
+    resolution: {integrity: sha512-SLs+3vQMMo7NFsXwt+gP+ufJnpuCQHRetBGzPqMyIalxUIkb9s2R6KZXIv8SwON8ujPYT4qBAPh3SO8wKm0ffw==}
+
+  '@fontsource/pt-sans@5.3.1':
+    resolution: {integrity: sha512-lP/x+zYRxN6xv1JmADS/XAJfRSPGnDa21MtUsE6/+x7PsHjZC1kk/4xL9xnvP93GG0bJffYoU5INJ+t4148AoA==}
+
+  '@fontsource/spline-sans-mono@5.3.1':
+    resolution: {integrity: sha512-kGJcjGXhQKNucQFak0HWIxjFynoc6dRHb9TOzzSdRYdOXsH3/dWxGnLQHk+iobY1VL1g4gezux6tpyIOBn8g3w==}
 
   '@harperfast/extended-iterable@1.0.6':
     resolution: {integrity: sha512-0KwPyaFMvmECxqiPnPDd7oCA8nB1KIkRwk0Mx9I5KzmjU23XpPNY524ylc40hBSiezfKAFlBuMkclaSU0wINSQ==}
@@ -3305,6 +3323,12 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource/archivo@5.3.1': {}
+
+  '@fontsource/pt-sans@5.3.1': {}
+
+  '@fontsource/spline-sans-mono@5.3.1': {}
 
   '@harperfast/extended-iterable@1.0.6':
     optional: true

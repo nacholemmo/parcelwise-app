@@ -1,0 +1,96 @@
+<div class="row">
+  <h1>Base components</h1>
+  <button appButton type="button" (click)="toggleTheme()">
+    <app-icon name="moon" /> Switch theme
+  </button>
+</div>
+
+<app-panel heading="Buttons and badges">
+  <div class="row">
+    <button appButton type="button" variant="primary">Save changes</button>
+    <button appButton type="button">Cancel</button>
+    <button appButton type="button" variant="danger">Retry loading orders</button>
+    <button appButton type="button" disabled>Disabled</button>
+    <button appButton type="button" [iconOnly]="true" aria-label="Edit order">
+      <app-icon name="pencil" />
+    </button>
+    <app-badge>Pending</app-badge>
+    <app-badge tone="info">In progress</app-badge>
+    <app-badge tone="success">Completed</app-badge>
+    <app-badge tone="warning"><app-icon name="clock" /> Overdue</app-badge>
+  </div>
+</app-panel>
+
+<app-panel heading="Fields">
+  <div class="fields">
+    <app-field label="Search"
+      ><input appControl type="search" placeholder="Order #, county, or parcel"
+    /></app-field>
+    <app-field label="Status"
+      ><select appControl>
+        <option>All statuses</option>
+        <option>Pending</option>
+      </select></app-field
+    >
+    <app-field label="Due date" hint="2 days past due date"
+      ><input appControl type="date" value="2026-12-20"
+    /></app-field>
+    <app-field label="Parcel ID (APN)" error="Enter a parcel ID"
+      ><input appControl class="mono"
+    /></app-field>
+    <app-field label="County"><input appControl value="Cook" disabled /></app-field>
+    <app-field label="Coordinator notes"><textarea appControl></textarea></app-field>
+  </div>
+</app-panel>
+
+<app-panel heading="Table" [flush]="true">
+  <app-badge panelAside>3</app-badge>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">Order #</th>
+        <th scope="col">County</th>
+        <th scope="col">Due date</th>
+        <th scope="col" class="is-numeric">Pages</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="is-warning">
+        <td class="mono">PW-2026-04155</td>
+        <td>Cook</td>
+        <td class="mono">2026-12-20</td>
+        <td class="mono is-numeric">4</td>
+      </tr>
+      <tr>
+        <td class="mono">PW-2026-04182</td>
+        <td>Maricopa</td>
+        <td class="mono">2026-12-24</td>
+        <td class="mono is-numeric">18</td>
+      </tr>
+      <tr>
+        <td><app-skeleton width="112px" /></td>
+        <td><app-skeleton width="80px" /></td>
+        <td><app-skeleton width="80px" /></td>
+        <td><app-skeleton /></td>
+      </tr>
+    </tbody>
+  </table>
+</app-panel>
+
+<app-pagination [page]="page()" [pageCount]="15" (pageChange)="page.set($event)" />
+
+<app-panel heading="Empty results" [flush]="true">
+  <app-empty-state
+    heading="No title search orders match these filters"
+    description="Clear filters to view all orders."
+  >
+    <button appButton type="button" variant="primary">Clear all filters</button>
+  </app-empty-state>
+</app-panel>
+
+<app-alert
+  heading="Unable to load title orders"
+  message="The request timed out (HTTP 504). No data was modified."
+>
+  <button appButton type="button" variant="danger">Retry loading orders</button>
+</app-alert>

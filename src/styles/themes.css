@@ -1,0 +1,67 @@
+/* A theme is only a set of variable values. Both blocks must define the same names. */
+:root,
+[data-theme='light'] {
+  --theme-color-scheme: light;
+
+  --color-primary: #012d1d;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #1b4332;
+  --color-primary-container: #1b4332;
+  --color-on-primary-container: #e3f5e9;
+  --color-secondary-container: #e3ece6;
+  --color-on-secondary-container: #1b2a22;
+
+  --color-warning: #92400e;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+  --color-warning-border: #d97706;
+  --color-warning-subtle: #fffaeb;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-hover: #93000a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-background: #f9faf6;
+  --color-surface: #ffffff;
+  --color-surface-low: #f3f4f1;
+  --color-surface-high: #e8e8e5;
+  --color-on-surface: #1a1c1a;
+  --color-on-surface-variant: #414844;
+  --color-outline: #717973;
+  --color-outline-variant: #d6dbd7;
+}
+
+[data-theme='dark'] {
+  --theme-color-scheme: dark;
+
+  --color-primary: #8fd3ae;
+  --color-on-primary: #06281a;
+  --color-primary-hover: #abe5c5;
+  --color-primary-container: #1f5a41;
+  --color-on-primary-container: #d5f2e0;
+  --color-secondary-container: #2b3a32;
+  --color-on-secondary-container: #cfe0d6;
+
+  --color-warning: #f5b94d;
+  --color-warning-container: #4a3208;
+  --color-on-warning-container: #fde3a8;
+  --color-warning-border: #d9932b;
+  --color-warning-subtle: #2a2313;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-hover: #ffdad6;
+  --color-error-container: #5c1512;
+  --color-on-error-container: #ffdad6;
+
+  --color-background: #111412;
+  --color-surface: #191d1a;
+  --color-surface-low: #1f2421;
+  --color-surface-high: #2c322e;
+  --color-on-surface: #e3e6e2;
+  --color-on-surface-variant: #b4bdb7;
+  --color-outline: #8a948d;
+  --color-outline-variant: #3a423d;
+}

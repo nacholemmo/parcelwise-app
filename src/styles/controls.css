@@ -1,0 +1,37 @@
+/* Applied by the appControl directive to native inputs, selects and textareas. */
+.control {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width) solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: var(--text-body-sm);
+  transition: border-color var(--transition-state);
+}
+
+.control:is(textarea) {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.control::placeholder {
+  color: var(--color-on-surface-variant);
+  opacity: 1;
+}
+
+.control:focus-visible {
+  border-color: var(--color-primary);
+  outline-offset: 0;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.control:disabled,
+.control:read-only:not(select) {
+  background: var(--color-surface-low);
+  color: var(--color-on-surface-variant);
+}
