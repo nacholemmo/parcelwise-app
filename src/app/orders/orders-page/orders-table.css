@@ -3,6 +3,11 @@
   overflow-x: auto;
 }
 
+/* Focused only by code, when the edited row is no longer on the page. */
+:host(:focus-visible) {
+  outline-offset: -2px;
+}
+
 td,
 tbody th {
   height: 43px;

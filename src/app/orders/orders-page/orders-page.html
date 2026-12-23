@@ -40,6 +40,8 @@
     @if (store.loading() || store.resultCount() > 0) {
       <app-orders-table
         [rows]="store.pageRows()"
+        [user]="session.user()"
+        [researchers]="store.researchers()"
         [loading]="store.loading()"
         [sort]="store.sort()"
         [selectable]="session.isCoordinator()"
@@ -48,6 +50,7 @@
         (sortChange)="setSort($event)"
         (rowToggle)="store.toggleSelected($event)"
         (pageToggle)="store.selectPage($event)"
+        (rowSave)="store.updateOrder($event.id, $event.changes)"
       />
     } @else {
       <app-empty-state

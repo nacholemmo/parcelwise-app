@@ -1,0 +1,27 @@
+:host {
+  background: var(--color-surface-low);
+}
+
+/* Aligned to the top, so an error message under one field does not move the others. */
+td,
+th {
+  height: 43px;
+  padding-block: 7px;
+  vertical-align: top;
+}
+
+th,
+td {
+  line-height: var(--control-height);
+}
+
+app-field {
+  max-width: 180px;
+  line-height: normal;
+}
+
+.actions {
+  display: flex;
+  justify-content: end;
+  gap: var(--space-xs);
+}

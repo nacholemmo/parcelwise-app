@@ -30,6 +30,7 @@
         Due date
       </th>
       <th appSortHeader="status" [sort]="sort()" (sortChange)="sortChange.emit($event)">Status</th>
+      <th scope="col" class="is-numeric">Actions</th>
     </tr>
   </thead>
   <tbody>
@@ -46,29 +47,56 @@
           <td><app-skeleton width="88px" /></td>
           <td><app-skeleton width="80px" /></td>
           <td><app-skeleton width="96px" /></td>
+          <td></td>
         </tr>
       }
     } @else {
       @for (row of rows(); track row.id) {
-        <tr [class.is-warning]="row.overdue" [attr.aria-busy]="savingIds().includes(row.id)">
-          @if (selectable()) {
-            <td class="select">
-              <input
-                type="checkbox"
-                [attr.aria-label]="'Select ' + row.id"
-                [checked]="selectedIds().includes(row.id)"
-                (change)="rowToggle.emit(row.id)"
-              />
+        @if (editingId() === row.id && canEdit(row)) {
+          <tr
+            [appOrderEditRow]="row"
+            [user]="user()"
+            [researchers]="researchers()"
+            [selectable]="selectable()"
+            (saved)="save(row.id, $event)"
+            (cancelled)="close(row.id)"
+          ></tr>
+        } @else {
+          <tr [class.is-warning]="row.overdue" [attr.aria-busy]="savingIds().includes(row.id)">
+            @if (selectable()) {
+              <td class="select">
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="'Select ' + row.id"
+                  [checked]="selectedIds().includes(row.id)"
+                  (change)="rowToggle.emit(row.id)"
+                />
+              </td>
+            }
+            <th scope="row" class="mono">{{ row.id }}</th>
+            <td>{{ row.county }}</td>
+            <td>{{ row.state }}</td>
+            <td>{{ row.searchType }}</td>
+            <td [class.is-muted]="row.researcherId === null">{{ row.researcherName }}</td>
+            <td class="mono" [class.is-overdue]="row.overdue">{{ row.dueDate }}</td>
+            <td><app-status-badge [status]="row.status" [overdue]="row.overdue" /></td>
+            <td class="is-numeric">
+              @if (canEdit(row)) {
+                <button
+                  appButton
+                  type="button"
+                  [iconOnly]="true"
+                  [attr.aria-label]="'Edit ' + row.id"
+                  [attr.aria-disabled]="savingIds().includes(row.id) || null"
+                  [attr.data-edit]="row.id"
+                  (click)="edit(row)"
+                >
+                  <app-icon name="pencil" />
+                </button>
+              }
             </td>
-          }
-          <th scope="row" class="mono">{{ row.id }}</th>
-          <td>{{ row.county }}</td>
-          <td>{{ row.state }}</td>
-          <td>{{ row.searchType }}</td>
-          <td [class.is-muted]="row.researcherId === null">{{ row.researcherName }}</td>
-          <td class="mono" [class.is-overdue]="row.overdue">{{ row.dueDate }}</td>
-          <td><app-status-badge [status]="row.status" [overdue]="row.overdue" /></td>
-        </tr>
+          </tr>
+        }
       }
     }
   </tbody>

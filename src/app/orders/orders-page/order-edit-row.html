@@ -1,0 +1,63 @@
+@if (selectable()) {
+  <td></td>
+}
+<th scope="row" class="mono">{{ order().id }}</th>
+<td>{{ order().county }}</td>
+<td>{{ order().state }}</td>
+<td>
+  @if (editable().has('searchType')) {
+    <app-field label="Search type" [labelHidden]="true" [error]="error('searchType')">
+      <select appControl [formControl]="form.controls.searchType">
+        @for (option of searchTypes; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </app-field>
+  } @else {
+    {{ order().searchType }}
+  }
+</td>
+<td>
+  @if (editable().has('researcherId')) {
+    <app-field label="Assigned researcher" [labelHidden]="true" [error]="error('researcherId')">
+      <select appControl [formControl]="form.controls.researcherId">
+        <option value="">Unassigned</option>
+        @for (option of researchers(); track option.id) {
+          <option [value]="option.id">{{ option.name }}</option>
+        }
+      </select>
+    </app-field>
+  } @else {
+    {{ order().researcherName }}
+  }
+</td>
+<td>
+  @if (editable().has('dueDate')) {
+    <app-field label="Due date" [labelHidden]="true" [error]="error('dueDate')">
+      <input
+        appControl
+        type="date"
+        class="mono"
+        [formControl]="form.controls.dueDate"
+        (keydown.enter)="save()"
+      />
+    </app-field>
+  } @else {
+    <span class="mono">{{ order().dueDate }}</span>
+  }
+</td>
+<td>
+  <app-field label="Status" [labelHidden]="true" [error]="error('status')">
+    <select appControl [formControl]="form.controls.status">
+      @for (option of statuses(); track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+  </app-field>
+</td>
+<td>
+  <div class="actions">
+    <button appButton type="button" variant="primary" (click)="save()">Save</button>
+    <button appButton type="button" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</td>
