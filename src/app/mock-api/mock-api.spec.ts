@@ -10,6 +10,8 @@ import { defer, firstValueFrom, Observable, of, throwError } from 'rxjs';
 import { TODAY } from '../core/today';
 import { buildDataset, buildOrder } from '../orders/order-testing';
 import { OrdersApi } from '../orders/orders-api';
+import { authInterceptor } from '../session/auth.interceptor';
+import { SessionStore } from '../session/session.store';
 import { MockApiSettings } from './mock-api-settings';
 import { mockApiInterceptor } from './mock-api.interceptor';
 import { CHANGES_KEY, MockDatabase } from './mock-database';
@@ -27,7 +29,7 @@ function openApp({ today = '2026-12-22', fileFailures = 0 } = {}) {
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({
     providers: [
-      provideHttpClient(withInterceptors([mockApiInterceptor])),
+      provideHttpClient(withInterceptors([authInterceptor, mockApiInterceptor])),
       {
         provide: HttpBackend,
         useValue: {
@@ -114,6 +116,16 @@ describe('simulated API', () => {
     expect(await statusOf(api.updateOrder(FIRST, { researcherId: 'nobody' }))).toBe(422);
     expect(await statusOf(api.updateOrder('PW-2026-99999', { notes: 'Hi' }))).toBe(404);
     expect(await statusOf(api.getOrder('PW-2026-99999'))).toBe(404);
+  });
+
+  it('checks permissions on the server side too', async () => {
+    const api = openApp();
+    TestBed.inject(SessionStore).signInAs('r-chen');
+
+    expect(await statusOf(api.updateOrder(FIRST, { status: 'Under review' }))).toBe(200);
+    expect(await statusOf(api.updateOrder(FIRST, { status: 'Completed' }))).toBe(403);
+    expect(await statusOf(api.updateOrder(SECOND, { notes: 'Mine now' }))).toBe(403);
+    expect(await statusOf(api.assignOrders([FIRST], 'r-patel'))).toBe(403);
   });
 
   it('assigns several orders, or none if one is invalid', async () => {

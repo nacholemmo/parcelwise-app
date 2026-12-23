@@ -16,24 +16,12 @@ import {
   OrderDocument,
   OrderWithDocuments,
 } from '../orders/order.model';
+import { canChange, isEditableField } from '../orders/order-permissions';
 import { hasErrors, validateDocument, validateOrder } from '../orders/order-validation';
+import { USER_HEADER } from '../session/auth.interceptor';
+import { findUser, User } from '../session/user.model';
 import { MockApiSettings } from './mock-api-settings';
 import { MockDatabase, Snapshot } from './mock-database';
-
-/** Record instead of an array: the compiler complains if a new editable field is missing. */
-const EDITABLE_FIELDS: Record<keyof OrderChanges, true> = {
-  county: true,
-  state: true,
-  searchType: true,
-  researcherId: true,
-  dueDate: true,
-  status: true,
-  parcelId: true,
-  propertyAddress: true,
-  vestedOwner: true,
-  notes: true,
-  documents: true,
-};
 
 class ApiError extends Error {
   constructor(
@@ -42,6 +30,12 @@ class ApiError extends Error {
   ) {
     super(message);
   }
+}
+
+interface ApiContext {
+  user: User;
+  database: MockDatabase;
+  today: IsoDate;
 }
 
 /** Answers every /api request in the browser. It also runs in production: there is no backend. */
@@ -58,7 +52,9 @@ export const mockApiInterceptor: HttpInterceptorFn = (request, next) => {
     switchMap(() => {
       // Fails before touching the data, so an error always means "nothing was saved".
       if (fails) return throwError(() => new ApiError(503, 'Service unavailable'));
-      return handle(request, database, today());
+      const user = findUser(request.headers.get(USER_HEADER));
+      if (!user) return throwError(() => new ApiError(401, 'Sign in to continue'));
+      return handle(request, { user, database, today: today() });
     }),
     map((body): HttpEvent<unknown> => {
       // A copy, as if it came over the network: callers cannot modify the database by accident.
@@ -68,11 +64,8 @@ export const mockApiInterceptor: HttpInterceptorFn = (request, next) => {
   );
 };
 
-function handle(
-  request: HttpRequest<unknown>,
-  database: MockDatabase,
-  today: IsoDate,
-): Observable<unknown> {
+function handle(request: HttpRequest<unknown>, context: ApiContext): Observable<unknown> {
+  const { database } = context;
   const route = `${request.method} ${request.url}`;
 
   if (route === 'GET /api/researchers') {
@@ -81,35 +74,32 @@ function handle(
   if (route === 'GET /api/orders') {
     return database.read().pipe(map(({ orders }) => [...orders.values()].map(withoutDocuments)));
   }
-  if (route === 'POST /api/orders/assign') return assign(request.body, database, today);
+  if (route === 'POST /api/orders/assign') return assign(request.body, context);
 
   const id = /^\/api\/orders\/([^/]+)$/.exec(request.url)?.[1];
   if (id && request.method === 'GET') {
     return database.read().pipe(map((snapshot) => findOrder(snapshot, decodeURIComponent(id))));
   }
   if (id && request.method === 'PATCH') {
-    return update(decodeURIComponent(id), request.body, database, today);
+    return update(decodeURIComponent(id), request.body, context);
   }
   return throwError(() => new ApiError(404, `No route for ${route}`));
 }
 
-function update(
-  id: string,
-  body: unknown,
-  database: MockDatabase,
-  today: IsoDate,
-): Observable<OrderWithDocuments> {
+function update(id: string, body: unknown, context: ApiContext): Observable<OrderWithDocuments> {
+  const { database } = context;
   const changes = readChanges(body);
   return database.read().pipe(
     switchMap((snapshot) => {
-      checkChanges(snapshot, id, changes, today);
+      checkChanges(snapshot, id, changes, context);
       return database.save({ [id]: changes });
     }),
     map((snapshot) => findOrder(snapshot, id)),
   );
 }
 
-function assign(body: unknown, database: MockDatabase, today: IsoDate): Observable<Order[]> {
+function assign(body: unknown, context: ApiContext): Observable<Order[]> {
+  const { database } = context;
   const { ids, researcherId } = isRecord(body) ? body : {};
   const validIds = Array.isArray(ids) && ids.every((id) => typeof id === 'string');
   if (!validIds || !(typeof researcherId === 'string' || researcherId === null)) {
@@ -117,7 +107,7 @@ function assign(body: unknown, database: MockDatabase, today: IsoDate): Observab
   }
   return database.read().pipe(
     switchMap((snapshot) => {
-      for (const id of ids) checkChanges(snapshot, id, { researcherId }, today);
+      for (const id of ids) checkChanges(snapshot, id, { researcherId }, context);
       return database.save(Object.fromEntries(ids.map((id) => [id, { researcherId }])));
     }),
     map((snapshot) => ids.map((id) => withoutDocuments(findOrder(snapshot, id)))),
@@ -127,11 +117,22 @@ function assign(body: unknown, database: MockDatabase, today: IsoDate): Observab
 /** Keeps only the editable fields, like a server that does not trust the client. */
 function readChanges(body: unknown): OrderChanges {
   if (!isRecord(body)) return {};
-  return Object.fromEntries(Object.entries(body).filter(([key]) => key in EDITABLE_FIELDS));
+  return Object.fromEntries(Object.entries(body).filter(([key]) => isEditableField(key)));
 }
 
-function checkChanges(snapshot: Snapshot, id: string, changes: OrderChanges, today: IsoDate): void {
-  const order = { ...findOrder(snapshot, id), ...changes };
+function checkChanges(
+  snapshot: Snapshot,
+  id: string,
+  changes: OrderChanges,
+  { user, today }: ApiContext,
+): void {
+  const current = findOrder(snapshot, id);
+  // Hiding a button is not security: the server checks the permission again.
+  if (!canChange(user, current, changes)) {
+    throw new ApiError(403, `You do not have permission to make this change to ${id}`);
+  }
+
+  const order = { ...current, ...changes };
   const knownResearcher =
     order.researcherId === null || snapshot.researchers.some((r) => r.id === order.researcherId);
   const validDocument = (document: OrderDocument) => !hasErrors(validateDocument(document, today));

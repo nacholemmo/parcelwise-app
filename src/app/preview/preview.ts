@@ -1,5 +1,4 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Alert } from '../ui/alert/alert';
 import { Badge } from '../ui/badge/badge';
 import { Button } from '../ui/button/button';
@@ -38,10 +37,5 @@ import { Skeleton } from '../ui/skeleton/skeleton';
   `,
 })
 export class Preview {
-  private readonly root = inject(DOCUMENT).documentElement;
   protected readonly page = signal(1);
-
-  protected toggleTheme(): void {
-    this.root.dataset['theme'] = this.root.dataset['theme'] === 'dark' ? 'light' : 'dark';
-  }
 }

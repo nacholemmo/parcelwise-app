@@ -41,6 +41,7 @@
 }
 
 :host(.is-icon-only) {
+  flex: none;
   width: var(--control-height);
   padding: 0;
 }
