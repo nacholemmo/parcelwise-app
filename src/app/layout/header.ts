@@ -13,12 +13,12 @@ import { Icon } from '../ui/icon/icon';
   imports: [Button, Control, DemoPanel, Field, Icon, RouterLink, RouterLinkActive],
   template: `
     <header>
-      <a class="brand" routerLink="/">
+      <a class="brand" routerLink="/orders">
         <span class="logo"><app-icon name="checklist" /></span>
         Parcelwise
       </a>
       <nav aria-label="Main">
-        <a routerLink="/" routerLinkActive="is-active" ariaCurrentWhenActive="page">Orders</a>
+        <a routerLink="/orders" routerLinkActive="is-active" ariaCurrentWhenActive="page">Orders</a>
       </nav>
       <app-demo-panel />
       <button

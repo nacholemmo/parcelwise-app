@@ -1,4 +1,4 @@
-import { Order, ORDER_STATUSES, OrderStatus, SearchType } from './order.model';
+import { Order, ORDER_STATUSES, OrderStatus, SEARCH_TYPES, SearchType } from './order.model';
 
 /** An order as the table shows it, with the values that are never stored. */
 export interface OrderRow extends Order {
@@ -16,6 +16,17 @@ export interface OrderFilters {
   searchType: SearchType | '';
   researcherId: string;
   status: OrderStatus | typeof OVERDUE | '';
+}
+
+export const STATUS_FILTERS = [...ORDER_STATUSES, OVERDUE] as const;
+
+/** The value can come from a select or from an edited URL, so an unknown one means "any". */
+export function toSearchTypeFilter(value: string | null): OrderFilters['searchType'] {
+  return SEARCH_TYPES.find((type) => type === value) ?? '';
+}
+
+export function toStatusFilter(value: string | null): OrderFilters['status'] {
+  return STATUS_FILTERS.find((status) => status === value) ?? '';
 }
 
 export const SORT_FIELDS = [

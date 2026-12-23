@@ -1,7 +1,7 @@
 /* Applied by the appControl directive to native inputs, selects and textareas. */
 .control {
   width: 100%;
-  min-height: var(--control-height);
+  height: var(--control-height);
   padding: var(--space-xs) var(--space-sm);
   border: var(--border-width) solid var(--color-outline);
   border-radius: var(--radius-sm);
@@ -12,6 +12,7 @@
 }
 
 .control:is(textarea) {
+  height: auto;
   min-height: 64px;
   resize: vertical;
 }

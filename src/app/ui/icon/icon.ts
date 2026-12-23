@@ -4,6 +4,8 @@ const ICON_PATHS = {
   alert: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8v5M12 16v.01',
   'arrow-left': 'M19 12H5M11 6l-6 6 6 6',
   checklist: 'M4 7h7M4 12h7M4 17h7M14 11l2.5 2.5L21 9',
+  'chevron-down': 'M6 9l6 6 6-6',
+  'chevron-up': 'M6 15l6-6 6 6',
   clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',
   'file-plus': 'M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6',
   moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5',

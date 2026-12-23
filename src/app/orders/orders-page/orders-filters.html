@@ -1,0 +1,58 @@
+<search aria-label="Filter orders">
+  <app-field class="search" label="Search">
+    <input
+      appControl
+      #search
+      type="search"
+      placeholder="Order #, county, or parcel"
+      [value]="filters().search"
+      (input)="searchLater(search.value)"
+    />
+  </app-field>
+
+  <app-field label="State">
+    <select appControl #state (change)="change({ state: state.value })">
+      <option value="">All states</option>
+      @for (option of stateOptions(); track option) {
+        <option [value]="option" [selected]="option === filters().state">{{ option }}</option>
+      }
+    </select>
+  </app-field>
+
+  <app-field label="Search type">
+    <select appControl #type (change)="change({ searchType: toSearchTypeFilter(type.value) })">
+      <option value="">All types</option>
+      @for (option of searchTypes; track option) {
+        <option [value]="option" [selected]="option === filters().searchType">{{ option }}</option>
+      }
+    </select>
+  </app-field>
+
+  <app-field label="Researcher">
+    <select appControl #researcher (change)="change({ researcherId: researcher.value })">
+      <option value="">All researchers</option>
+      @for (option of researchers(); track option.id) {
+        <option [value]="option.id" [selected]="option.id === filters().researcherId">
+          {{ option.name }}
+        </option>
+      }
+      @if (unknownResearcher(); as id) {
+        <option [value]="id" selected>{{ id }}</option>
+      }
+      <option [value]="unassigned" [selected]="filters().researcherId === unassigned">
+        Unassigned
+      </option>
+    </select>
+  </app-field>
+
+  <app-field label="Status">
+    <select appControl #status (change)="change({ status: toStatusFilter(status.value) })">
+      <option value="">All statuses</option>
+      @for (option of statuses; track option) {
+        <option [value]="option" [selected]="option === filters().status">{{ option }}</option>
+      }
+    </select>
+  </app-field>
+
+  <button appButton type="button" (click)="reset(search)">Reset</button>
+</search>

@@ -1,0 +1,75 @@
+<table class="data-table" [attr.aria-busy]="loading()">
+  <caption class="visually-hidden">
+    Title search orders
+  </caption>
+  <thead>
+    <tr>
+      @if (selectable()) {
+        <th scope="col" class="select">
+          <input
+            #page
+            type="checkbox"
+            aria-label="Select all orders on this page"
+            [checked]="allSelected()"
+            [indeterminate]="someSelected()"
+            [disabled]="loading()"
+            (change)="pageToggle.emit(page.checked)"
+          />
+        </th>
+      }
+      <th appSortHeader="id" [sort]="sort()" (sortChange)="sortChange.emit($event)">Order #</th>
+      <th appSortHeader="county" [sort]="sort()" (sortChange)="sortChange.emit($event)">County</th>
+      <th appSortHeader="state" [sort]="sort()" (sortChange)="sortChange.emit($event)">State</th>
+      <th appSortHeader="searchType" [sort]="sort()" (sortChange)="sortChange.emit($event)">
+        Search type
+      </th>
+      <th appSortHeader="researcherName" [sort]="sort()" (sortChange)="sortChange.emit($event)">
+        Assigned researcher
+      </th>
+      <th appSortHeader="dueDate" [sort]="sort()" (sortChange)="sortChange.emit($event)">
+        Due date
+      </th>
+      <th appSortHeader="status" [sort]="sort()" (sortChange)="sortChange.emit($event)">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (loading()) {
+      @for (row of placeholders; track row) {
+        <tr>
+          @if (selectable()) {
+            <td></td>
+          }
+          <td><app-skeleton width="96px" /></td>
+          <td><app-skeleton width="80px" /></td>
+          <td><app-skeleton width="24px" /></td>
+          <td><app-skeleton width="104px" /></td>
+          <td><app-skeleton width="88px" /></td>
+          <td><app-skeleton width="80px" /></td>
+          <td><app-skeleton width="96px" /></td>
+        </tr>
+      }
+    } @else {
+      @for (row of rows(); track row.id) {
+        <tr [class.is-warning]="row.overdue" [attr.aria-busy]="savingIds().includes(row.id)">
+          @if (selectable()) {
+            <td class="select">
+              <input
+                type="checkbox"
+                [attr.aria-label]="'Select ' + row.id"
+                [checked]="selectedIds().includes(row.id)"
+                (change)="rowToggle.emit(row.id)"
+              />
+            </td>
+          }
+          <th scope="row" class="mono">{{ row.id }}</th>
+          <td>{{ row.county }}</td>
+          <td>{{ row.state }}</td>
+          <td>{{ row.searchType }}</td>
+          <td [class.is-muted]="row.researcherId === null">{{ row.researcherName }}</td>
+          <td class="mono" [class.is-overdue]="row.overdue">{{ row.dueDate }}</td>
+          <td><app-status-badge [status]="row.status" [overdue]="row.overdue" /></td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

@@ -1,0 +1,85 @@
+<div class="heading">
+  <h1>Title search orders</h1>
+  @if (store.total() > 0) {
+    <span>{{ store.total() | number }} total</span>
+    @if (store.overdueCount() > 0) {
+      <app-badge tone="warning">
+        <app-icon name="clock" /> {{ store.overdueCount() | number }} overdue
+      </app-badge>
+    }
+  }
+</div>
+
+<app-orders-filters
+  [filters]="store.filters()"
+  [states]="store.states()"
+  [researchers]="store.researchers()"
+  (filtersChange)="setFilters($event)"
+/>
+
+<app-failed-saves />
+
+@if (session.isCoordinator() && store.selectedIds().length > 0) {
+  <app-bulk-assign
+    [count]="store.selectedIds().length"
+    [researchers]="store.researchers()"
+    [saving]="store.selectionIsSaving()"
+    (assign)="store.assignSelected($event)"
+    (clear)="store.clearSelection()"
+  />
+}
+
+@if (store.loadError(); as message) {
+  <app-alert heading="Unable to load title orders" [message]="message">
+    <button appButton type="button" variant="danger" (click)="store.load()">
+      Retry loading orders
+    </button>
+  </app-alert>
+} @else {
+  <section class="results" aria-label="Orders">
+    @if (store.loading() || store.resultCount() > 0) {
+      <app-orders-table
+        [rows]="store.pageRows()"
+        [loading]="store.loading()"
+        [sort]="store.sort()"
+        [selectable]="session.isCoordinator()"
+        [selectedIds]="store.selectedIds()"
+        [savingIds]="store.savingIds()"
+        (sortChange)="setSort($event)"
+        (rowToggle)="store.toggleSelected($event)"
+        (pageToggle)="store.selectPage($event)"
+      />
+    } @else {
+      <app-empty-state
+        heading="No title search orders match these filters"
+        description="Change a filter, or clear them all to see every order."
+      >
+        <button appButton type="button" variant="primary" (click)="clearFilters()">
+          Clear all filters
+        </button>
+      </app-empty-state>
+    }
+
+    <footer>
+      <!-- Always in the page: a live region only announces changes to existing content. -->
+      <p role="status">
+        @if (store.loading()) {
+          Loading orders…
+        } @else if (store.resultCount() === 0) {
+          0 orders
+        } @else {
+          Showing {{ firstResult() | number }}–{{ lastResult() | number }} of
+          {{ store.resultCount() | number }} orders
+        }
+      </p>
+      @if (!store.loading() && store.pageCount() > 1) {
+        <app-pagination
+          label="Orders pages"
+          [page]="store.currentPage()"
+          [pageCount]="store.pageCount()"
+          (pageChange)="setPage($event)"
+        />
+      }
+    </footer>
+  </section>
+}

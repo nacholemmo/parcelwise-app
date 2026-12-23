@@ -1,0 +1,45 @@
+:host {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+}
+
+/* Grid items grow with their content by default, which would push the table off the page. */
+:host > * {
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 36px;
+  color: var(--color-on-surface-variant);
+  font: var(--text-body-sm);
+}
+
+h1 {
+  color: var(--color-on-surface);
+}
+
+.results {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-outline-variant);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 45px;
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--border-width) solid var(--color-outline-variant);
+  background: var(--color-surface-low);
+  color: var(--color-on-surface-variant);
+  font: var(--text-body-sm);
+}
