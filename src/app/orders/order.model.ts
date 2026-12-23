@@ -59,6 +59,10 @@ export interface OrderWithDocuments extends Order {
   documents: OrderDocument[];
 }
 
+export function withoutDocuments({ documents, ...order }: OrderWithDocuments): Order {
+  return order;
+}
+
 /** What a user can change. The order number and the creation date never change. */
 export type OrderChanges = Partial<Omit<OrderWithDocuments, 'id' | 'createdDate'>>;
 

@@ -15,6 +15,7 @@ import {
   OrderChanges,
   OrderDocument,
   OrderWithDocuments,
+  withoutDocuments,
 } from '../orders/order.model';
 import { canChange, isEditableField } from '../orders/order-permissions';
 import { hasErrors, validateDocument, validateOrder } from '../orders/order-validation';
@@ -146,10 +147,6 @@ function checkChanges(
 function findOrder({ orders }: Snapshot, id: string): OrderWithDocuments {
   const order = orders.get(id);
   if (!order) throw new ApiError(404, `Order ${id} was not found`);
-  return order;
-}
-
-function withoutDocuments({ documents, ...order }: OrderWithDocuments): Order {
   return order;
 }
 
