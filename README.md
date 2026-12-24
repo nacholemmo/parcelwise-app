@@ -1,5 +1,9 @@
 # Parcelwise
 
+**[Live demo](https://parcelwise-j6m0.onrender.com)**
+
+Built to show how I'd approach an internal title-operations tool in Angular.
+
 An internal tool for managing property title search orders in US counties, built with Angular 22 and NgRx SignalStore.
 
 A coordinator assigns orders and follows their due dates. Researchers update their own orders and record the documents they find.
@@ -9,6 +13,19 @@ A coordinator assigns orders and follows their due dates. Researchers update the
 ![Orders list with filters, overdue orders and one row being edited](docs/orders-list.png)
 
 ![Order detail in the dark theme, with the form and the documents found](docs/order-detail-dark.png)
+
+## Try it
+
+Use the user menu at the right of the header to switch roles. There is no password.
+
+1. **M. Vance · Coordinator** (the default) can edit every field of any order, assign orders in bulk and mark them as completed.
+2. **S. Chen · Researcher** can only change the status, notes and documents of their own open orders, and cannot complete them. Other orders are read only.
+
+To compare them, open [PW-2026-04191](https://parcelwise-j6m0.onrender.com/orders/PW-2026-04191), which is assigned to S. Chen, and switch users.
+
+| Coordinator                                                                                    | Researcher                                                                                                          |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| ![Order detail as a coordinator, with every field editable](docs/order-detail-coordinator.png) | ![The same order as a researcher, with only status, notes and documents editable](docs/order-detail-researcher.png) |
 
 ## What to try
 
