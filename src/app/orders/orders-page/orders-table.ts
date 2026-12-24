@@ -9,6 +9,7 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { User } from '../../session/user.model';
 import { Button } from '../../ui/button/button';
 import { Icon } from '../../ui/icon/icon';
@@ -22,7 +23,7 @@ import { SortHeader } from './sort-header';
 
 @Component({
   selector: 'app-orders-table',
-  imports: [Button, Icon, OrderEditRow, Skeleton, SortHeader, StatusBadge],
+  imports: [Button, Icon, OrderEditRow, RouterLink, Skeleton, SortHeader, StatusBadge],
   templateUrl: './orders-table.html',
   styleUrl: './orders-table.css',
   host: { tabindex: '-1' },

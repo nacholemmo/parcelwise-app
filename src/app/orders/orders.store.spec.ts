@@ -172,6 +172,14 @@ describe('OrdersStore', () => {
     });
   });
 
+  it('takes a version saved elsewhere, and ignores orders that are not in the list', () => {
+    const { store } = setup();
+    store.syncOrder(buildOrder({ id: A, vestedOwner: 'New owner' }));
+    store.syncOrder(buildOrder({ id: 'PW-2026-99999' }));
+    expect(store.entityMap()[A]?.vestedOwner).toBe('New owner');
+    expect(store.total()).toBe(3);
+  });
+
   describe('selection', () => {
     it('survives sorting and paging, and is cleared by new filters', () => {
       const { store } = setup();

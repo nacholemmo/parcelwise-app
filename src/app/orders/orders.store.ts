@@ -8,7 +8,13 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { setAllEntities, setEntities, updateEntities, withEntities } from '@ngrx/signals/entities';
+import {
+  setAllEntities,
+  setEntities,
+  updateEntities,
+  updateEntity,
+  withEntities,
+} from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { EMPTY, forkJoin, map, mergeMap, Observable, pipe, switchMap, tap } from 'rxjs';
 import { apiErrorMessage } from '../core/api-error';
@@ -205,6 +211,11 @@ export const OrdersStore = signalStore(
             const others = selectedIds.filter((id) => !pageIds.includes(id));
             return { selectedIds: selected ? [...others, ...pageIds] : others };
           });
+        },
+
+        /** The detail page saves on its own. This keeps its row up to date without a new load. */
+        syncOrder(order: Order): void {
+          patchState(store, updateEntity({ id: order.id, changes: order }));
         },
 
         clearSelection(): void {

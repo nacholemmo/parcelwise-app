@@ -73,7 +73,9 @@
                 />
               </td>
             }
-            <th scope="row" class="mono">{{ row.id }}</th>
+            <th scope="row" class="mono">
+              <a [routerLink]="['/orders', row.id]">{{ row.id }}</a>
+            </th>
             <td>{{ row.county }}</td>
             <td>{{ row.state }}</td>
             <td>{{ row.searchType }}</td>

@@ -35,4 +35,6 @@
 .control:read-only:not(select) {
   background: var(--color-surface-low);
   color: var(--color-on-surface-variant);
+  /* Chrome fades disabled selects, which lowers the contrast. */
+  opacity: 1;
 }

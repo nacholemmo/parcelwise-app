@@ -1,0 +1,95 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div class="columns">
+    <app-panel heading="Order & property details">
+      <span panelAside class="mono">Created {{ order().createdDate }}</span>
+      <div class="fields">
+        @if (permissionNote(); as note) {
+          <p class="note is-wide">{{ note }}</p>
+        }
+        <app-field label="Search type" [error]="error('searchType')">
+          <select appControl formControlName="searchType">
+            @for (option of searchTypes; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </app-field>
+        <app-field label="Status" [error]="error('status')">
+          <select appControl formControlName="status">
+            @for (option of statuses(); track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </app-field>
+        <app-field label="Assigned researcher" [error]="error('researcherId')">
+          <select appControl formControlName="researcherId">
+            <option value="">Unassigned</option>
+            @for (option of researchers(); track option.id) {
+              <option [value]="option.id">{{ option.name }}</option>
+            }
+          </select>
+        </app-field>
+        <app-field label="Due date" [hint]="dueDateHint()" [error]="error('dueDate')">
+          <input appControl type="date" class="mono" formControlName="dueDate" />
+        </app-field>
+        <hr class="is-wide" />
+        <app-field label="County" [error]="error('county')">
+          <input appControl formControlName="county" autocomplete="off" />
+        </app-field>
+        <app-field label="State" [error]="error('state')">
+          <input
+            appControl
+            class="state"
+            formControlName="state"
+            maxlength="2"
+            autocomplete="off"
+          />
+        </app-field>
+        <app-field class="is-wide" label="Parcel ID (APN)" [error]="error('parcelId')">
+          <input appControl class="mono" formControlName="parcelId" autocomplete="off" />
+        </app-field>
+        <app-field class="is-wide" label="Property address" [error]="error('propertyAddress')">
+          <input appControl formControlName="propertyAddress" autocomplete="off" />
+        </app-field>
+        <app-field class="is-wide" label="Current vested owner" [error]="error('vestedOwner')">
+          <input appControl formControlName="vestedOwner" autocomplete="off" />
+        </app-field>
+        <app-field class="is-wide" label="Notes" [hint]="notesHint()" [error]="error('notes')">
+          <textarea appControl rows="3" formControlName="notes"></textarea>
+        </app-field>
+      </div>
+    </app-panel>
+
+    <app-order-documents
+      [documents]="form.controls.documents"
+      [orderId]="order().id"
+      [today]="today()"
+      [editable]="editable().has('documents')"
+    />
+  </div>
+
+  @if (editable().size > 0) {
+    <div class="actions">
+      @if (saveError(); as message) {
+        <app-alert heading="Your changes were not saved" [message]="message" />
+      }
+      <p role="status">{{ statusMessage() }}</p>
+      <!-- aria-disabled instead of disabled: the button keeps the focus after saving. -->
+      <button
+        appButton
+        type="button"
+        [attr.aria-disabled]="!dirty() || saving() || null"
+        (click)="discard()"
+      >
+        Discard
+      </button>
+      <button
+        appButton
+        type="submit"
+        variant="primary"
+        [attr.aria-disabled]="!dirty() || saving() || null"
+      >
+        Save changes
+      </button>
+    </div>
+  }
+</form>

@@ -1,0 +1,60 @@
+.aside,
+.type,
+.row-actions,
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.row-actions,
+.editor-actions {
+  justify-content: end;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.mono,
+.type {
+  white-space: nowrap;
+}
+
+.parties {
+  min-width: 160px;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  align-items: start;
+  gap: var(--space-md);
+  padding-block: var(--space-xs);
+}
+
+.is-wide {
+  grid-column: 1 / -1;
+}
+
+tr:has(.editor) {
+  background: var(--color-surface-low);
+}
+
+.review {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--control-height);
+}
+
+.review input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.editor-actions {
+  grid-column: -3 / -1;
+}

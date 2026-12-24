@@ -1,0 +1,50 @@
+<div class="heading">
+  <a appButton routerLink="/orders" [queryParams]="listQuery()">
+    <app-icon name="arrow-left" /> Orders
+  </a>
+  <h1>{{ id() }}</h1>
+  @if (store.order(); as order) {
+    <span>{{ order.county }} County, {{ order.state }}</span>
+    <app-status-badge [status]="order.status" [overdue]="store.overdue()" />
+  }
+</div>
+
+@if (store.order(); as order) {
+  <app-order-details-form
+    [order]="order"
+    [user]="session.user()"
+    [researchers]="store.researchers()"
+    [today]="store.today()"
+    [saving]="store.saving()"
+    [saved]="store.saved()"
+    [saveError]="store.saveError()"
+    (save)="store.save({ id: order.id, changes: $event })"
+    (discarded)="store.dismissSaveError()"
+  />
+} @else if (store.notFound()) {
+  <app-empty-state
+    heading="This order does not exist"
+    description="Check the order number, or look for it in the list."
+  >
+    <a appButton variant="primary" routerLink="/orders" [queryParams]="listQuery()">
+      Back to orders
+    </a>
+  </app-empty-state>
+} @else if (store.loadError(); as message) {
+  <app-alert heading="Unable to load this order" [message]="message">
+    <button appButton type="button" variant="danger" (click)="store.load(id())">Retry</button>
+  </app-alert>
+} @else {
+  <p class="visually-hidden" role="status">Loading order…</p>
+  <div class="placeholders" aria-hidden="true">
+    @for (heading of ['Order & property details', 'Documents found']; track heading) {
+      <app-panel [heading]="heading">
+        <div class="lines">
+          @for (width of ['60%', '90%', '75%', '90%', '40%']; track $index) {
+            <app-skeleton [width]="width" />
+          }
+        </div>
+      </app-panel>
+    }
+  </div>
+}

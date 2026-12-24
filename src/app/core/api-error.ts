@@ -1,6 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { isRecord } from './browser-storage';
 
+export function isNotFound(error: unknown): boolean {
+  return error instanceof HttpErrorResponse && error.status === 404;
+}
+
 /** Turns any failure of an API call into a sentence for the user. */
 export function apiErrorMessage(error: unknown): string {
   if (!(error instanceof HttpErrorResponse)) return 'Something went wrong. Try again.';

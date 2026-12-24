@@ -1,0 +1,135 @@
+<app-panel heading="Documents found" [flush]="true">
+  <div panelAside class="aside">
+    <app-badge>{{ documents().length }}</app-badge>
+    @if (editable()) {
+      <button appButton type="button" data-add (click)="add()">
+        <app-icon name="file-plus" /> Add document
+      </button>
+    }
+  </div>
+
+  @if (documents().length > 0) {
+    <div class="scroll">
+      <table class="data-table">
+        <caption class="visually-hidden">
+          Documents found
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Document type</th>
+            <th scope="col">Instrument #</th>
+            <th scope="col">Recorded</th>
+            <th scope="col">Parties</th>
+            <th scope="col" class="is-numeric">Pages</th>
+            @if (editable()) {
+              <th scope="col" class="is-numeric">Actions</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (document of documents().controls; track document) {
+            @let value = document.getRawValue();
+            @if (editable() && openId() === value.id) {
+              <tr>
+                <td colspan="6">
+                  <div class="editor" [formGroup]="document">
+                    <app-field label="Document type">
+                      <select appControl formControlName="type">
+                        @for (option of types; track option) {
+                          <option [value]="option">{{ option }}</option>
+                        }
+                      </select>
+                    </app-field>
+                    <app-field label="Instrument #" [error]="error(document, 'instrumentNumber')">
+                      <input
+                        appControl
+                        class="mono"
+                        formControlName="instrumentNumber"
+                        autocomplete="off"
+                      />
+                    </app-field>
+                    <app-field label="Recorded" [error]="error(document, 'recordedDate')">
+                      <input
+                        appControl
+                        type="date"
+                        class="mono"
+                        formControlName="recordedDate"
+                        [max]="today()"
+                      />
+                    </app-field>
+                    <app-field label="Pages" [error]="error(document, 'pages')">
+                      <input
+                        appControl
+                        type="number"
+                        class="mono"
+                        formControlName="pages"
+                        min="1"
+                      />
+                    </app-field>
+                    <app-field class="is-wide" label="Parties" [error]="error(document, 'parties')">
+                      <input appControl formControlName="parties" autocomplete="off" />
+                    </app-field>
+                    <label class="review">
+                      <input type="checkbox" formControlName="needsReview" /> Needs review
+                    </label>
+                    <div class="editor-actions">
+                      <button appButton type="button" (click)="done(document)">Done</button>
+                      <button appButton type="button" (click)="remove($index)">
+                        <app-icon name="trash" /> Remove
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            } @else {
+              <tr [class.is-warning]="value.needsReview">
+                <th scope="row">
+                  <span class="type">
+                    {{ value.type }}
+                    @if (value.needsReview) {
+                      <app-badge tone="warning">Review</app-badge>
+                    }
+                  </span>
+                </th>
+                <td class="mono">{{ value.instrumentNumber }}</td>
+                <td class="mono">{{ value.recordedDate }}</td>
+                <td class="parties">{{ value.parties }}</td>
+                <td class="mono is-numeric">{{ value.pages }}</td>
+                @if (editable()) {
+                  <td>
+                    <div class="row-actions">
+                      <button
+                        appButton
+                        type="button"
+                        [iconOnly]="true"
+                        [attr.aria-label]="'Edit ' + value.type + ' ' + value.instrumentNumber"
+                        [attr.data-edit]="value.id"
+                        (click)="edit(document)"
+                      >
+                        <app-icon name="pencil" />
+                      </button>
+                      <button
+                        appButton
+                        type="button"
+                        [iconOnly]="true"
+                        [attr.aria-label]="'Remove ' + value.type + ' ' + value.instrumentNumber"
+                        (click)="remove($index)"
+                      >
+                        <app-icon name="trash" />
+                      </button>
+                    </div>
+                  </td>
+                }
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <app-empty-state
+      heading="No documents yet"
+      description="Documents found in the county records appear here."
+    />
+  }
+</app-panel>
