@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { PageFocus } from '../../core/page-focus';
 import { SessionStore } from '../../session/session.store';
 import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
@@ -38,6 +39,7 @@ export class OrderPage {
 
   protected readonly store = inject(OrderDetailStore);
   protected readonly session = inject(SessionStore);
+  protected readonly focus = inject(PageFocus);
   private readonly orders = inject(OrdersStore);
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly form = viewChild(OrderDetailsForm);

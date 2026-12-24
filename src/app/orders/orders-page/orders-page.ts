@@ -2,6 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { PageFocus } from '../../core/page-focus';
 import { SessionStore } from '../../session/session.store';
 import { Alert } from '../../ui/alert/alert';
 import { Badge } from '../../ui/badge/badge';
@@ -44,6 +45,7 @@ export class OrdersPage {
   private readonly route = inject(ActivatedRoute);
   protected readonly store = inject(OrdersStore);
   protected readonly session = inject(SessionStore);
+  protected readonly focus = inject(PageFocus);
 
   protected readonly firstResult = computed(() => (this.store.currentPage() - 1) * PAGE_SIZE + 1);
   protected readonly lastResult = computed(

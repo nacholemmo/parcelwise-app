@@ -131,6 +131,18 @@ describe('OrdersStore', () => {
       expect(store.savingIds()).toEqual([]);
     });
 
+    it('announces a save only when the server confirms it', () => {
+      const { store, responseFor } = setup();
+      store.updateOrder(A, { status: 'Under review' });
+      expect(store.savedMessage()).toBe('');
+      responseFor(A).next(buildOrder({ id: A, status: 'Under review' }));
+      expect(store.savedMessage()).toBe(`Saved ${A}`);
+
+      store.updateOrder(B, { status: 'Under review' });
+      responseFor(B).error(unavailable);
+      expect(store.savedMessage()).toBe('');
+    });
+
     it('rolls back only the row that failed', () => {
       const { store, responseFor } = setup();
       store.updateOrder(A, { status: 'Under review' });

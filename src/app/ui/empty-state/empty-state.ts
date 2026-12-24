@@ -6,8 +6,8 @@ import { Icon, IconName } from '../icon/icon';
   imports: [Icon],
   template: `
     <span class="icon"><app-icon [name]="icon()" /></span>
-    <h3>{{ heading() }}</h3>
-    <p>{{ description() }}</p>
+    <p class="heading">{{ heading() }}</p>
+    <p class="description">{{ description() }}</p>
     <ng-content />
   `,
   styles: `
@@ -28,7 +28,11 @@ import { Icon, IconName } from '../icon/icon';
       background: var(--color-surface-low);
     }
 
-    p {
+    .heading {
+      font: var(--text-headline-sm);
+    }
+
+    .description {
       max-width: 60ch;
       color: var(--color-on-surface-variant);
       font: var(--text-body-sm);

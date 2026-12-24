@@ -46,6 +46,8 @@ interface OrdersState extends OrderQuery {
   loading: boolean;
   loadError: string | null;
   savingIds: string[];
+  /** For screen readers: the change is already visible when the server confirms it. */
+  savedMessage: string;
   failedSaves: FailedSave[];
 }
 
@@ -61,6 +63,7 @@ export const OrdersStore = signalStore(
     loading: false,
     loadError: null,
     savingIds: [],
+    savedMessage: '',
     failedSaves: [],
   })),
   withEntities<Order>(),
@@ -138,6 +141,7 @@ export const OrdersStore = signalStore(
               updateEntities({ ids, changes: listChanges(changes) }),
               ({ savingIds, failedSaves }) => ({
                 savingIds: [...savingIds, ...ids],
+                savedMessage: '',
                 failedSaves: failedSaves.filter((failed) => !sharesOrder(failed.request, ids)),
               }),
             );
@@ -145,7 +149,10 @@ export const OrdersStore = signalStore(
             return send(request).pipe(
               tapResponse({
                 next: (orders) => {
-                  patchState(store, setEntities(orders));
+                  const [id = ''] = ids;
+                  patchState(store, setEntities(orders), {
+                    savedMessage: `Saved ${ids.length === 1 ? id : `${String(ids.length)} orders`}`,
+                  });
                 },
                 error: (error) => {
                   patchState(store, setEntities(previous), ({ failedSaves }) => ({

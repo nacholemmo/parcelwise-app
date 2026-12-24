@@ -2,7 +2,7 @@
   <a appButton routerLink="/orders" [queryParams]="listQuery()">
     <app-icon name="arrow-left" /> Orders
   </a>
-  <h1>{{ id() }}</h1>
+  <h1 tabindex="-1">{{ id() }}</h1>
   @if (store.order(); as order) {
     <span>{{ order.county }} County, {{ order.state }}</span>
     <app-status-badge [status]="order.status" [overdue]="store.overdue()" />
@@ -32,7 +32,9 @@
   </app-empty-state>
 } @else if (store.loadError(); as message) {
   <app-alert heading="Unable to load this order" [message]="message">
-    <button appButton type="button" variant="danger" (click)="store.load(id())">Retry</button>
+    <button appButton type="button" variant="danger" (click)="store.load(id()); focus.toHeading()">
+      Retry
+    </button>
   </app-alert>
 } @else {
   <p class="visually-hidden" role="status">Loading order…</p>

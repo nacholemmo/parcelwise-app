@@ -1,5 +1,5 @@
 <div class="heading">
-  <h1>Title search orders</h1>
+  <h1 tabindex="-1">Title search orders</h1>
   @if (store.total() > 0) {
     <span>{{ store.total() | number }} total</span>
     @if (store.overdueCount() > 0) {
@@ -18,20 +18,21 @@
 />
 
 <app-failed-saves />
+<p class="visually-hidden" role="status">{{ store.savedMessage() }}</p>
 
 @if (session.isCoordinator() && store.selectedIds().length > 0) {
   <app-bulk-assign
     [count]="store.selectedIds().length"
     [researchers]="store.researchers()"
     [saving]="store.selectionIsSaving()"
-    (assign)="store.assignSelected($event)"
-    (clear)="store.clearSelection()"
+    (assign)="store.assignSelected($event); focus.toHeading()"
+    (clear)="store.clearSelection(); focus.toHeading()"
   />
 }
 
 @if (store.loadError(); as message) {
   <app-alert heading="Unable to load title orders" [message]="message">
-    <button appButton type="button" variant="danger" (click)="store.load()">
+    <button appButton type="button" variant="danger" (click)="store.load(); focus.toHeading()">
       Retry loading orders
     </button>
   </app-alert>
@@ -57,7 +58,12 @@
         heading="No title search orders match these filters"
         description="Change a filter, or clear them all to see every order."
       >
-        <button appButton type="button" variant="primary" (click)="clearFilters()">
+        <button
+          appButton
+          type="button"
+          variant="primary"
+          (click)="clearFilters(); focus.toHeading()"
+        >
           Clear all filters
         </button>
       </app-empty-state>

@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { PageFocus } from '../core/page-focus';
 import { Alert } from '../ui/alert/alert';
 import { Button } from '../ui/button/button';
 import { FailedSave, OrdersStore } from './orders.store';
@@ -10,10 +11,21 @@ import { FailedSave, OrdersStore } from './orders.store';
   template: `
     @for (failed of store.failedSaves(); track failed) {
       <app-alert [heading]="heading(failed)" [message]="failed.message">
-        <button appButton type="button" variant="danger" (click)="store.retrySave(failed)">
+        <button
+          appButton
+          type="button"
+          variant="danger"
+          (click)="store.retrySave(failed); focus.toHeading()"
+        >
           Retry
         </button>
-        <button appButton type="button" (click)="store.dismissFailedSave(failed)">Dismiss</button>
+        <button
+          appButton
+          type="button"
+          (click)="store.dismissFailedSave(failed); focus.toHeading()"
+        >
+          Dismiss
+        </button>
       </app-alert>
     }
   `,
@@ -30,6 +42,7 @@ import { FailedSave, OrdersStore } from './orders.store';
 })
 export class FailedSaves {
   protected readonly store = inject(OrdersStore);
+  protected readonly focus = inject(PageFocus);
 
   protected heading({ request }: FailedSave): string {
     const [id = ''] = request.ids;

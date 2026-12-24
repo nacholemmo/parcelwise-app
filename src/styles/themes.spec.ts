@@ -52,6 +52,10 @@ const pairs: [string, string, number][] = [
   ['on-error', 'error-hover', 4.5],
   ['on-error-container', 'error-container', 4.5],
   ['outline', 'surface', 3],
+  ['outline', 'surface-low', 3],
+  // The focus ring, on the backgrounds not covered above.
+  ['primary', 'surface-low', 3],
+  ['primary', 'secondary-container', 3],
 ];
 
 describe('themes', () => {
