@@ -1,0 +1,9 @@
+/* Playwright runs these files on its own, so they are only type-checked here. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["e2e/**/*.ts", "playwright.config.ts"]
+}

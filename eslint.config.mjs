@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint';
 export default defineConfig(
   { ignores: ['dist/**', '.angular/**', 'coverage/**'] },
   {
-    files: ['src/**/*.ts', 'scripts/**/*.ts'],
+    files: ['src/**/*.ts', 'scripts/**/*.ts', 'e2e/**/*.ts', 'playwright.config.ts'],
     extends: [
       eslint.configs.recommended,
       tseslint.configs.strictTypeChecked,
