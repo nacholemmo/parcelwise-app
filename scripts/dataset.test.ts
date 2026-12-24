@@ -43,6 +43,13 @@ void test('nothing involving the current owner predates the deed', () => {
   }
 });
 
+void test('nobody sells a property to themselves', () => {
+  for (const { parties, id } of orders.flatMap(({ documents }) => documents)) {
+    const [seller, buyer] = parties.split(' → ');
+    assert.notEqual(seller, buyer, id);
+  }
+});
+
 void test('has a useful share of open and overdue orders', () => {
   const open = orders.filter(({ status }) => status !== 'Completed');
   const overdue = open.filter(({ dueDate }) => dueDate < referenceDate);

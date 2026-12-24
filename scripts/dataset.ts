@@ -150,6 +150,12 @@ function person(random: Random): string {
   return `${random.pick(INITIALS)}. ${random.pick(SURNAMES)}`;
 }
 
+/** Nobody sells a property to themselves. Without a new draw, the other orders do not change. */
+function seller(random: Random, buyer: string): string {
+  const name = person(random);
+  return name === buyer ? COMPANIES[0] : name;
+}
+
 function owner(random: Random): string {
   return random.chance(0.3) ? random.pick(COMPANIES) : person(random);
 }
@@ -180,7 +186,10 @@ function documentDetails(
 ): { parties: string; pages: number } {
   switch (type) {
     case 'Warranty Deed':
-      return { parties: `${person(random)} → ${vestedOwner}`, pages: random.integer(2, 6) };
+      return {
+        parties: `${seller(random, vestedOwner)} → ${vestedOwner}`,
+        pages: random.integer(2, 6),
+      };
     case 'Mortgage':
       return { parties: `${vestedOwner} → ${random.pick(LENDERS)}`, pages: random.integer(12, 28) };
     case 'Assignment of Rents':
