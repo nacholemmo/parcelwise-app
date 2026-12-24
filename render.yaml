@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: parcelwise
+    runtime: static
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: ./dist/parcelwise-app/browser
+    # Routes live in the browser. Render serves existing files before applying this rule.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
